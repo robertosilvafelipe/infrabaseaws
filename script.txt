@@ -1,0 +1,47 @@
+Verificar usuário
+
+aws sts get-caller-identity --profile default
+aws configure list --profile default
+aws configure list-profiles
+
+
+
+#Região e AZs disponíveis (batendo com sua aws_region no terraform.tfvars):
+
+aws ec2 describe-availability-zones --region sa-east-1 --query "AvailabilityZones[].ZoneName" --output table --profile default
+
+
+Chave SSH
+
+ssh-keygen -t ed25519 -C "robertosilvafelipe@gmail.com"
+
+C: ssh-keygen -t ed25519 -C "robertosilvafelipe@gmail.com"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (C:\Users\rober/.ssh/id_ed25519): id_ed25519_pubkey
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in id_ed25519_pubkey
+Your public key has been saved in id_ed25519_pubkey.pub
+The key fingerprint is:
+SHA256:3WcVhX0UFZPy34zJYMsmcFus/guFibQGKZpcCZ+kKU4 robertosilvafelipe@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|  . .          OX|
+|   * o .     ...=|
+|.Eo * o .  .  o o|
+|oo + . o.+.+=  o |
+| .+     So+*o+o+o|
+|       .  +.+o+ +|
+|         ..o     |
+|          ..     |
+|           .o.   |
++----[SHA256]-----+
+C: 
+
+
+cd AWS
+
+terraform init
+terraform fmt -recursive
+terraform validate
+

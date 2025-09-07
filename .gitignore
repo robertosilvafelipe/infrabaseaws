@@ -1,0 +1,25 @@
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+
+# Exclude tfplan files (can be re-generated)
+*.tfplan
+
+# Ignore override files as they are usually local only
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include override files you do wish to add, comment/uncomment as needed
+# !example_override.tf
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
