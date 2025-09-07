@@ -34,6 +34,13 @@ s3_enable_versioning = true
 s3_sse_algorithm     = "AES256"
 # s3_kms_key_id     = "arn:aws:kms:us-east-1:111122223333:key/xxxx-xxxx" # se usar KMS
 
+# Habilitações
+enable_vpc_a   = true
+enable_vpc_b   = true
+enable_ec2_a   = true
+enable_ec2_b   = true # <- desliga EC2 B
+enable_s3_logs = true
+enable_s3_data = true
 
 
 

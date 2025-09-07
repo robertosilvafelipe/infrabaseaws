@@ -1,5 +1,6 @@
 # VPC A
 module "vpc_a" {
+  count  = var.enable_vpc_a ? 1 : 0
   source = "./MODULES/vpc"
 
   # Prefixos e CIDR
@@ -24,6 +25,7 @@ module "vpc_a" {
 
 # VPC B
 module "vpc_b" {
+  count  = var.enable_vpc_b ? 1 : 0
   source = "./MODULES/vpc"
 
   # Prefixos e CIDR
@@ -59,60 +61,51 @@ module "vpc_b" {
 
 # EC2 na VPC A
 module "ec2_a" {
+  count  = (var.enable_ec2_a && var.enable_vpc_a) ? 1 : 0
   source = "./Modules/EC2"
 
   name_prefix         = "${var.project_name}-ec2-a"
-  subnet_id           = module.vpc_a.public_subnet_ids[0]
-  vpc_id              = module.vpc_a.vpc_id
-  instance_type       = "t3.micro"
-  associate_public_ip = true
+  vpc_id              = module.vpc_a[0].vpc_id
+  subnet_id           = module.vpc_a[0].public_subnet_ids[0] # ou private_subnet_ids[0]
+  associate_public_ip = true                                 # se private: false
+  instance_type       = var.instance_type
   ami_id              = var.ami_id
 
-
-  # Key pair: criar a partir do seu .pub (ou comente este bloco e use key_name existente)
-  create_key_pair = true
-  public_key_path = "~/.ssh/id_rsa.pub"
-  key_name        = null
-
-  # SG gerenciado
   create_security_group = true
-  allow_ssh_from_cidrs  = ["0.0.0.0/0"] # ex.: "187.12.34.56/32"
-  allow_http            = true
+  allow_ssh_from_cidrs  = []
   allow_icmp            = true
+  allow_http            = false
 
-  tags = merge(var.tags, { Role = "A" })
+  public_key_path = "~/.ssh/id_ed25519.pub"
+  tags            = var.tags
 }
+
 
 # EC2 na VPC B
 module "ec2_b" {
+  count  = (var.enable_ec2_b && var.enable_vpc_b) ? 1 : 0
   source = "./Modules/EC2"
 
   name_prefix         = "${var.project_name}-ec2-b"
-  subnet_id           = module.vpc_b.public_subnet_ids[0]
-  vpc_id              = module.vpc_b.vpc_id
-  instance_type       = "t3.micro"
-  associate_public_ip = true
+  vpc_id              = module.vpc_b[0].vpc_id
+  subnet_id           = module.vpc_b[0].public_subnet_ids[0] # ou private_subnet_ids[0]
+  associate_public_ip = true                                 # se private: false
+  instance_type       = var.instance_type
   ami_id              = var.ami_id
 
-  # Key pair: reusar o mesmo .pub ou usar key existente
-  create_key_pair = true
-  public_key_path = "~/.ssh/id_rsa.pub"
-  key_name        = null
-
-  # SG gerenciado
   create_security_group = true
-  allow_ssh_from_cidrs  = ["0.0.0.0/0"]
-  allow_http            = true
+  allow_ssh_from_cidrs  = []
   allow_icmp            = true
+  allow_http            = false
 
-  tags = merge(var.tags, { Role = "B" })
+  public_key_path = "~/.ssh/id_ed25519.pub"
+  tags            = var.tags
 }
-
-
 # ----------------
 # Bucket de LOGS
 # ----------------
 module "s3_logs" {
+  count  = var.enable_s3_logs ? 1 : 0
   source = "./Modules/S3"
 
   bucket_name_prefix = "${var.project_name}-logs"
@@ -129,6 +122,7 @@ module "s3_logs" {
 # Bucket de DADOS
 # ----------------
 module "s3_data" {
+  count  = var.enable_s3_data ? 1 : 0
   source = "./Modules/S3"
 
   bucket_name_prefix = "${var.project_name}-data"
@@ -148,7 +142,7 @@ module "s3_data" {
   ]
 
   logging = {
-    target_bucket = module.s3_logs.bucket_id
+    target_bucket = module.s3_logs[0].bucket_id
     target_prefix = "access-logs/"
   }
 

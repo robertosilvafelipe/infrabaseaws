@@ -143,3 +143,52 @@ variable "s3_kms_key_id" {
   type        = string
   default     = null
 }
+
+# -------------------------
+# Variáveis de EC2
+# -------------------------
+variable "instance_type" {
+  description = "Tipo da instância EC2"
+  type        = string
+  default     = "t2.micro"
+}
+
+# -------------------------
+# Flags de criação (enable/disable)
+# -------------------------
+variable "enable_vpc_a" {
+  description = "Cria a VPC A"
+  type        = bool
+  default     = true
+}
+
+variable "enable_vpc_b" {
+  description = "Cria a VPC B"
+  type        = bool
+  default     = true
+}
+
+variable "enable_ec2_a" {
+  description = "Cria a EC2 na VPC A"
+  type        = bool
+  default     = true
+}
+
+variable "enable_ec2_b" {
+  description = "Cria a EC2 na VPC B"
+  type        = bool
+  default     = true
+}
+
+variable "enable_s3_logs" {
+  description = "Cria o bucket S3 de logs"
+  type        = bool
+  default     = true
+}
+
+variable "enable_s3_data" {
+  description = "Cria o bucket S3 de dados"
+  type        = bool
+  default     = true
+}
+
