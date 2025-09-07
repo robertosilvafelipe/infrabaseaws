@@ -35,7 +35,7 @@ data "aws_ami" "this" {
 resource "aws_key_pair" "this" {
   count      = var.create_key_pair ? 1 : 0
   key_name   = "${var.name_prefix}-key"
-  public_key = file("C:/Users/rober/.ssh/id_ed25519.pub")
+  public_key = file("C:/Users/rober/.ssh/id_ed25519v2.pub")
   tags       = merge(local.base_tags, { Name = "${var.name_prefix}-key" })
 }
 

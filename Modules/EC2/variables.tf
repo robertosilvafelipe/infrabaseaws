@@ -79,21 +79,21 @@ variable "key_name" {
 
 # ---------- Security Group ---------- # 
 variable "create_security_group" {
-  description = "Cria um SG gerenciado pelo módulo"
-  type        = bool
-  default     = true
+  type    = bool
+  default = true
 }
+
+variable "allow_ssh_from_cidrs" {
+  description = "Lista de CIDRs permitidos para SSH (ex.: [\"1.2.3.4/32\"])"
+  type        = list(string)
+  default     = []
+}
+
 
 variable "security_group_ids" {
   description = "Lista de SGs existentes para associar na instância (ignorado se create_security_group=true)"
   type        = list(string)
   default     = null
-}
-
-variable "allow_ssh_from_cidrs" {
-  description = "CIDRs permitidos para SSH (22) quando create_security_group=true"
-  type        = list(string)
-  default     = ["187.12.34.56/32"]
 }
 
 variable "allow_http" {

@@ -192,3 +192,11 @@ variable "enable_s3_data" {
   default     = true
 }
 
+# -------------------------
+# Segurança / SG
+# -------------------------
+variable "allow_ssh_from_cidrs" {
+  description = "Lista de CIDRs permitidos para SSH (ex.: [\"1.2.3.4/32\"])"
+  type        = list(string)
+  default     = []
+}

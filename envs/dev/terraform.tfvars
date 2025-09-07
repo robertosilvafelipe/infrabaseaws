@@ -42,7 +42,8 @@ enable_ec2_b   = true # <- desliga EC2 B
 enable_s3_logs = true
 enable_s3_data = true
 
-
+# permita SSH só do seu IP
+allow_ssh_from_cidrs = ["0.0.0.0/0"]
 
 #aws ec2 describe-images --owners 137112412989 --filters "Name=name,Values=al2023-ami-*x86_64*" --region us-east-1 --query "Images[*].{ID:ImageId,Name:Name}" --output table
 #aws ec2 describe-instance-type-offerings --location-type availability-zone --filters Name=instance-type,Values=t2.micro --region us-east-1 --query "InstanceTypeOfferings[*].Location" --output table
